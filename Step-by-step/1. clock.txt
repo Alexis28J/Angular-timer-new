@@ -1,0 +1,91 @@
+1.  VISUALIZZARE DATA E OROLOGIO 
+
+- Ho creato un nuovo progetto Angular chiamato angular-timer-new usando angular CLI (commando ng new nome-progetto --directory ./)
+- Ho creato un componente chiamato clock-component
+- Ho creato un servizio chiamato time-service
+
+- In app.ts ho fornito il servizio time-service. In parola semplice, ho reso disponibile il servizio per l'intera applicazione.
+export class App {
+  timeServ = inject(TimeService);
+}
+
+- In app.html ho aggiunto il componente orologio
+<clock-component></clock-component>
+
+- Su time-service.ts ho creato una signal che contiene la data e ora attuale e l'aggiorna ogni secondo
+export class TimeService { 
+  time: WritableSignal<Date> = signal(new Date());
+
+  constructor(){
+     //voglio avere la data e ora attuale
+      setInterval(() => {
+        this.time.set(new Date());
+      }, 1000);
+  }
+}
+
+- Su clock-component.ts, ho creato un input chiamato time che riceve la data e ora attuale dal servizio time-service
+export class ClockComponent {
+  time = input<Date>();
+}
+
+- In app.html, ho passato la signal time del servizio time-service al componente clock-component usando property binding
+<clock-component [time]="timeServ.time"></clock-component>
+
+- Infine, su clock-component.html, ho mostrato la data e ora attuale usando interpolation
+<p>{{ time }}</p>
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. CAMBIARE FORMATO OROLOGIO
+
+PRIMA OPZIONE
+- Su clock-component.html, ho cambiato il formato della data e ora usando i pipe di Angular
+<p>{{ time | date: 'dd/MM/yyyy HH:mm:ss' }}</p>
+- Ora, l'orologio mostrerà la data e ora nel formato giorno/mese/anno ore:minuti:secondi (esempio: 25/12/2024 14:30:45)
+
+
+SECONDA OPZIONE
+- Su clock-component.ts, nella classe ClockComponent, ho creato un metodo chiamato formatTime per formattare la data e ora
+export class ClockComponent {
+  // formattedTime = computed(() => {
+  //   const clock = this.time();
+  //   return clock.toLocaleDateString('it-IT', {
+  //     // weekday: 'long',
+  //     day: '2-digit',
+  //     month: 'short',   //long = febbraio, short = feb
+  //     year: 'numeric'
+  //   }) + '  -  ' + clock.toLocaleTimeString('it-IT', {
+  //     hour: '2-digit',
+  //     minute: '2-digit',
+  //     second: '2-digit'
+  //   });
+  // });
+
+    MODO PIU' COMPATTO
+    formattedTime = computed(() => {
+    const clock = this.time();
+    return clock.toLocaleDateString('it-IT', {
+      // weekday: 'long',
+      day: '2-digit',
+      month: 'short',   //long = febbraio, short = feb
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    }).replace(',', ' - ')
+  });
+
+}
+
+- Ma perché funzioni bene ho modificato time in time = input.required<Date>(); perché formattedTime dipende da time e deve essere sicuro che time non sia mai undefined.
+  Cioè, ho reso time un input obbligatorio. 
+  Spiegazione problema: https://copilot.microsoft.com/shares/acQiozSDJYxUaQRuApea6
+  
+- Inoltre, ho dovuto importare computed da @angular/signals
+import { Component, input, computed } from '@angular/core'; 
+
+- Infine, ho dovuto modificare clock-component.html per usare formattedTime invece di time
+<p>{{ formattedTime() }}</p>
+

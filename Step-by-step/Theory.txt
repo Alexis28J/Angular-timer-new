@@ -1,0 +1,50 @@
+clock-component.ts
+
+export class ClockComponent {
+  time = input<Date>();
+}
+Spiegazione: https://copilot.microsoft.com/shares/aNby7yTVdReh6W5PUpkd8
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+time-service.ts 
+
+export class TimeService { 
+  time: WritableSignal<Date> = signal(new Date());
+}
+
+Spiegazione (cos'è e come si distingue dal primo): https://copilot.microsoft.com/shares/u6UndHDTtUBdko6edTP2a
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+time-service.ts
+
+Scrivere 
+export class TimeService {   //è solo una forma più compatta
+  time = new Date();
+}
+
+è equivalente a:
+
+export class Clock {
+  time: Date;
+
+  constructor() {
+    this.time = new Date();
+  }
+}
+
+Comunque, se scrivi:  time = new Date();  e poi cambi time manualmente, 
+Angular aggiornerà il template solo se il cambiamento avviene in un contesto gestito da Angular (es. un evento, un timer, un servizio con Signals, ecc.).
+
+Quindi, se vuoi reattività garantita, meglio: time = signal(new Date());
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Le pipe in Angular sono funzionalità integrate nel template che trasformano e formattano dati (date, valute, stringhe) direttamente nella visualizzazione, migliorando l'interfaccia utente senza modificare i dati originali nel componente
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+clock-component.ts 
+
+Spiegazione problema time = input<Date> con formattedTime
+https://copilot.microsoft.com/shares/acQiozSDJYxUaQRuApea6

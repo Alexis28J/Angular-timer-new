@@ -1,0 +1,18 @@
+3.  TIMER 
+
+- Su timer-component.ts, ho creato un input chiamato title che riceve il titolo del timer e un input chiamato seconds che riceve il numero di secondi del timer
+export class TimerComponent {
+  title = input<string>();
+  seconds = input<number>();
+}
+
+
+SPIEGAZIONE COPILOT: https://copilot.microsoft.com/shares/415FDkZ2jrgVWKeGrsgeB
+https://copilot.microsoft.com/shares/JUTMycJqf5Qn8gkvVnFi1
+- Ho inizializzato una varianile chiamata timestep che indica di quanti secondi aumentare il timer ad ogni intervallo. In questo caso, il timer aumenterà di 1 secondo ad ogni intervallo
+export class TimerComponent {
+  title = input<string>();
+  seconds = input<number>();
+
+  timestep = 1;   
+}
