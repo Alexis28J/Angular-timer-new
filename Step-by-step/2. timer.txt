@@ -7,12 +7,24 @@ export class TimerComponent {
 }
 
 
-SPIEGAZIONE COPILOT: https://copilot.microsoft.com/shares/415FDkZ2jrgVWKeGrsgeB
+
+- SPIEGAZIONE COPILOT: https://copilot.microsoft.com/shares/415FDkZ2jrgVWKeGrsgeB
 https://copilot.microsoft.com/shares/JUTMycJqf5Qn8gkvVnFi1
-- Ho inizializzato una varianile chiamata timestep che indica di quanti secondi aumentare il timer ad ogni intervallo. In questo caso, il timer aumenterà di 1 secondo ad ogni intervallo
+
+Sempre su timer-component.ts, ho inizializzato una variabile chiamata timestep che indica di quanti secondi aumentare il timer ad ogni intervallo. 
+In questo caso, il timer aumenterà di 1 secondo ad ogni intervallo
 export class TimerComponent {
   title = input<string>();
   seconds = input<number>();
 
   timestep = 1;   
 }
+
+- Poi, ho creato un computed signal chiamato timeToDisplay che formatta il tempo in secondi in un formato leggibile (mm:ss)
+  timeToDisplay = computed(() => {
+    const newTime = this.seconds() / this.timestep;   
+    const to1Decimal = Math.round(newTime * 10) / 10;  
+    return to1Decimal;})
+  In questo caso, il tempo viene diviso per il timeStep che è 1, quindi il tempo rimane invariato. Successivamente, viene arrotondato a una cifra decimale.
+
+- 

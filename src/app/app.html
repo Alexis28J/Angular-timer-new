@@ -2,4 +2,5 @@
 <app-clock-component [time]="timeServ.time()"></app-clock-component>
 
 <!-- *3 -->
- <!-- <app-timer-component title="A domani"></app-timer-component> -->
+ <app-timer-component [title]="'A domani '" [seconds]="timeServ.secondsToMidnight()"></app-timer-component>
+ <!-- app-timer-component esige un input di seconds perché nel timer component l'ho messo come richiesto "seconds = input.required<number>();" -->
