@@ -6,3 +6,5 @@ I pipes sono un modo semplice per trasformare i valori nei template di Angular. 
 Ad esempio, il pipe "date" può essere utilizzato per formattare una data in un formato leggibile:
 
 {{ today | date:'fullDate' }}
+
+ng g p /pipes/badWordPipe  -  crea un pipe personalizzato di nome badWordPipe nella cartella pipes
